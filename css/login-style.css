@@ -1,0 +1,248 @@
+/* Definição de Cores e Fontes */
+:root {
+    --primary-pink: #FADADD;
+    --text-color: #6B4F4F;
+    --heading-color: #583e3e;
+    --background-color: #FFFBFB; /* Fundo do lado do formulário */
+    --white: #ffffff;
+    --font-headings: 'Cormorant Garamond', serif;
+    --font-body: 'Poppins', sans-serif;
+}
+
+body {
+    font-family: var(--font-body);
+    color: var(--text-color);
+    background-color: var(--background-color);
+    margin: 0;
+    line-height: 1.6;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    overflow: hidden; 
+}
+
+h2 {
+    font-family: var(--font-headings);
+    color: var(--heading-color);
+    font-weight: 700;
+}
+
+/* Classe utilitária para esconder formulário */
+.hidden {
+    display: non !important;
+}
+
+.login-page {
+    display: flex;
+    width: 100vw; 
+    height: 100vh; 
+    max-width: none; 
+}
+
+/* ------------------------------------------- */
+/* Seção da Imagem (lado esquerdo)             */
+/* ------------------------------------------- */
+.login-image-section {
+    flex: 1; /* Ocupa metade da tela */
+    
+    /* ***** VOCÊ PRECISA TER UMA IMAGEM AQUI ***** */
+    /* (Coloque o nome da imagem que você quer usar) */
+    background-image: url('../images/3 slide.png'); 
+    
+    background-size: cover; /* Cobre todo o espaço */
+    background-position: center; /* Centraliza a imagem */
+    background-repeat: no-repeat;
+}
+
+
+/* ------------------------------------------- */
+/* Seção do Formulário (lado direito)          */
+/* ------------------------------------------- */
+.login-form-section {
+    flex: 1; /* Ocupa a outra metade */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    background-color: var(--background-color);
+    padding: 20px; 
+    box-sizing: border-box;
+    overflow-y: auto; /* Permite rolar se o formulário for grande */
+}
+
+.form-container {
+    width: 100%;
+    max-width: 400px; 
+    padding: 40px;
+    background-color: var(--white);
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+    text-align: center;
+    z-index: 2; 
+    position: relative;
+}
+
+.logo-link {
+    display: block;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.logo-img {
+    max-height: 40px;
+}
+
+.form-switch {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 30px;
+    border-radius: 50px;
+    background-color: #f5f5f5; 
+    padding: 5px;
+}
+
+.form-switch button {
+    background-color: transparent;
+    border: none;
+    padding: 10px 25px;
+    border-radius: 50px;
+    font-family: var(--font-body);
+    font-weight: 400;
+    color: var(--text-color);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    flex: 1; 
+}
+
+.form-switch button.active {
+    background-color: var(--heading-color);
+    color: var(--white);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.access-form h2 {
+    font-size: 2rem;
+    margin-bottom: 30px;
+    color: var(--heading-color);
+}
+
+.input-group {
+    text-align: left;
+    margin-bottom: 20px;
+}
+
+.input-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 0.9rem;
+    color: var(--heading-color);
+    font-weight: 400;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 12px 15px;
+    border: 1px solid var(--primary-pink);
+    border-radius: 8px;
+    font-family: var(--font-body);
+    font-size: 1rem;
+    color: var(--text-color);
+    box-sizing: border-box; 
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.input-group input:focus {
+    outline: none;
+    border-color: var(--heading-color);
+    box-shadow: 0 0 0 3px rgba(91, 62, 62, 0.1);
+}
+
+.btn.btn-primary,
+.btn-primary { 
+    background-color: var(--heading-color);
+    color: var(--white);
+    padding: 12px 30px;
+    border-radius: 50px;
+    border: none;
+    font-family: var(--font-body);
+    font-size: 1rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.3s;
+    margin-top: 20px;
+    width: 100%; 
+    box-sizing: border-box;
+    text-decoration: none; 
+    display: inline-block; 
+}
+
+.btn.btn-primary:hover,
+.btn-primary:hover {
+    background-color: #6B4F4F;
+    transform: translateY(-2px);
+}
+
+.forgot-password {
+    display: block;
+    margin-top: 15px;
+    color: var(--text-color);
+    text-decoration: none;
+    font-size: 0.9rem;
+    transition: color 0.3s;
+}
+
+.forgot-password:hover {
+    color: var(--heading-color);
+}
+
+/* Decorações (Opcional) */
+.decoration {
+    position: absolute;
+    width: 120px; 
+    height: auto;
+    z-index: 1;
+    opacity: 0.3; 
+    display: none; /* Mude para 'block' se você tiver as imagens */
+}
+.top-right {
+    top: 20px;
+    right: 20px;
+}
+.bottom-right {
+    bottom: 20px;
+    right: 20px;
+    transform: rotate(180deg);
+}
+/* ------------------------------------------- */
+/* Media Queries para Responsividade           */
+/* ------------------------------------------- */
+@media (max-width: 992px) {
+    .login-page {
+        flex-direction: column; 
+        height: auto; 
+        overflow-y: auto; 
+    }
+
+    .login-image-section {
+        height: 40vh; 
+        min-height: 250px; 
+        flex: none; 
+    }
+
+    .login-form-section {
+        height: auto; 
+        padding: 40px 20px;
+        flex: none;
+    }
+    
+    .form-container {
+        padding: 30px;
+        max-width: 400px; 
+        margin: 0 auto; 
+    }
+
+    .decoration {
+        display: none; 
+    }
+}

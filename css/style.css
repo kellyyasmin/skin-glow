@@ -1,0 +1,634 @@
+/* Definição de Cores e Fontes */
+:root {
+    --primary-pink: #FADADD;
+    --text-color: #e08c8c;
+    --heading-color: #583e3e;
+    --background-color: #FFFBFB;
+    --white: #ffffff;
+    --border-color: #eebbbb;
+}
+
+/* Estilos Gerais */
+body {
+    font-family: 'Poppins', sans-serif;
+    color: var(--text-color);
+    background-color: var(--background-color);
+    margin: 0;
+    line-height: 1.6;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+main {
+    flex: 1;
+    width: 100%;
+}
+
+h1, h2, h3, h4 {
+    font-family: 'Cormorant Garamond', serif;
+    color: var(--heading-color);
+    font-weight: 700;
+}
+
+h2 {
+    text-align: center;
+    font-size: 2.5rem;
+    margin-bottom: 40px;
+}
+
+section {
+    padding: 60px 20px;
+}
+
+.page-container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.page-header {
+    text-align: center;
+    margin-bottom: 50px;
+}
+.page-header h1 { font-size: 3rem; margin-bottom: 10px; }
+
+/* 💡 AJUSTE 1: Correção do 'hidden' para não interferir na exibição da grade via JS */
+/* O JS está definindo 'display: none;' via style="" diretamente, o que anula isso. 
+   Por segurança, mantenho o 'display: none !important;' no .hidden, mas adiciono 
+   o estilo para o #no-results que é manipulado pelo JS. */
+.hidden { display: none !important; } 
+
+/* Cabeçalho */
+header {
+    background: var(--white);
+    padding: 15px 40px;
+    border-bottom: 1px solid var(--primary-pink);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.logo-img { max-height: 50px; width: auto; }
+
+nav ul {
+    list-style: none;
+    display: flex;
+    gap: 30px;
+    margin: 0;
+    padding: 0;
+}
+
+nav a {
+    text-decoration: none;
+    color: var(--text-color);
+    font-weight: 300;
+    transition: color 0.3s;
+}
+nav a:hover { color: var(--heading-color); }
+
+.nav-icons {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.btn-nav {
+    background-color: var(--heading-color);
+    color: var(--white);
+    padding: 8px 20px;
+    border-radius: 50px;
+    font-weight: 400;
+    text-decoration: none;
+    transition: background-color 0.3s;
+}
+.btn-nav:hover { background-color: #6B4F4F; }
+
+.cart-icon-link { position: relative; padding: 5px; }
+.cart-icon { height: 32px; width: auto; vertical-align: middle; }
+.cart-badge {
+    position: absolute;
+    top: -2px;
+    right: -8px;
+    background-color: var(--heading-color);
+    color: var(--white);
+    border-radius: 50%;
+    width: 20px;
+    height: 20px;
+    font-size: 0.75rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: bold;
+    border: 2px solid var(--white);
+}
+
+/* Seção Hero */
+.hero {
+    background-color: var(--primary-pink);
+    height: 600px; 
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+.hero-content h1 { font-size: 3.5rem; margin-bottom: 1rem; }
+.hero-content p { font-size: 1.5rem; margin-bottom: 2rem; }
+
+.btn {
+    background-color: var(--white);
+    color: var(--heading-color);
+    padding: 12px 25px;
+    border: 1px solid var(--heading-color);
+    text-decoration: none;
+    border-radius: 50px;
+    display: inline-block;
+    transition: all 0.3s;
+    font-weight: 400;
+    cursor: pointer;
+}
+.btn:hover { transform: scale(1.05); box-shadow: 0 4px 15px rgba(0,0,0,0.1); }
+.btn.btn-primary { background-color: var(--heading-color); color: var(--white); border: none; }
+.btn.btn-secondary { background-color: transparent; border: 1px solid var(--heading-color); }
+
+/* Seção Sobre (Home) */
+.about-section {
+    display: flex;
+    align-items: center;
+    gap: 50px;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 60px 20px;
+}
+.about-images {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+    flex: 1;
+}
+.about-images img {
+    width: 100%;
+    border-radius: 20px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+}
+.about-text { flex: 1; }
+.about-text h2 { text-align: left; font-size: 3rem; }
+
+
+/* ======================================================= */
+/* AQUI ESTÁ O DESIGN DA SUA FOTO (CORRIGIDO)              */
+/* ======================================================= */
+
+.benefits-section {
+    display: flex;
+    align-items: center;
+    justify-content: space-between; /* Garante espaçamento */
+    gap: 50px;
+    max-width: 1100px;
+    margin: 60px auto;
+    
+    /* O Fundo Rosa Gradiente exato */
+    background: linear-gradient(135deg, #fff5f5 0%, #fce2e2 100%);
+    
+    border-radius: 30px; /* Bordas bem arredondadas */
+    padding: 60px;
+    box-shadow: 0 10px 40px rgba(250, 218, 221, 0.4); /* Sombra suave rosa */
+}
+
+.benefits-content { 
+    flex: 1; 
+    padding-right: 20px;
+}
+
+.benefits-content h2 { 
+    text-align: left; 
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.8rem;
+    margin-bottom: 10px;
+    margin-top: 0;
+    color: var(--heading-color);
+}
+
+.benefits-content p {
+    font-size: 1.2rem;
+    margin-bottom: 30px;
+    font-weight: 300;
+}
+
+.benefits-content ul { 
+    list-style: none; 
+    padding: 0; 
+}
+
+.benefits-content li {
+    margin-bottom: 15px;
+    position: relative;
+    padding-left: 30px;
+    font-size: 1.1rem;
+    color: #6B4F4F;
+}
+
+/* O ícone de Check ✓ */
+.benefits-content li::before {
+    content: '✓';
+    position: absolute;
+    left: 0;
+    color: var(--heading-color);
+    font-weight: 700;
+    font-size: 1.2rem;
+}
+
+.benefits-image { 
+    flex: 1; 
+    text-align: center; 
+}
+
+.benefits-image img {
+    max-width: 100%;
+    border-radius: 20px;
+    /* Sombra na imagem para destacar do fundo rosa */
+    box-shadow: 0 15px 30px rgba(88, 62, 62, 0.15); 
+    transform: rotate(2deg); /* Um leve charme na imagem */
+}
+
+/* ======================================================= */
+
+/* 💡 AJUSTE 2: Estilos para a mensagem "Nenhum produto encontrado" */
+/* Garante que a mensagem ocupe toda a largura da grade quando exibida */
+#no-results {
+    grid-column: 1 / -1; /* Ocupa todas as colunas da grade */
+    text-align: center;
+    padding: 30px;
+    margin-top: 20px;
+    background-color: #fff;
+    border: 1px dashed var(--border-color);
+    border-radius: 10px;
+}
+
+/* Produtos Grid */
+.product-grid {
+    display: grid;
+    /* Essa regra está correta, cria um grid responsivo de 280px */
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+    
+}
+
+/* 💡 AJUSTE 3: Garantindo que .product-card retorne ao display correto após o filtro JS */
+/* O JS usa style.display = "" para mostrar. Se o seu código PHP tiver algum 
+   caractere invisível, pode ser que o "display: flex" do card seja ignorado 
+   e volte para o padrão (inline). Reforço o display aqui. */
+.product-card {
+    background-color: var(--background-color);
+    border: 1px solid var(--primary-pink);
+    border-radius: 20px;
+    padding: 20px;
+    text-align: center;
+    display: flex; /* Mantido display: flex para organizar o conteúdo verticalmente */
+    flex-direction: column;
+    transition: transform 0.3s;
+}
+
+.product-card:hover { transform: translateY(-5px); }
+.product-card .img-container {
+    background: linear-gradient(to bottom, #fdeeee, #fce2e2);
+    border-radius: 15px;
+    padding: 20px;
+    margin-bottom: 15px;
+}
+.product-card img { max-width: 80%; height: 180px; object-fit: contain; }
+.product-card .btn-add-to-cart { margin-top: auto; }
+
+/* Barra de Pesquisa */
+.search-container { max-width: 600px; margin: 0 auto 40px auto; }
+#search-bar {
+    width: 100%;
+    padding: 15px 20px;
+    border: 1px solid var(--primary-pink);
+    border-radius: 50px;
+    font-family: var(--font-body);
+}
+
+/* Carrinho e Checkout */
+.cart-container, .checkout-layout { display: flex; flex-wrap: wrap; gap: 30px; }
+.cart-items-list, .checkout-form { flex: 2; min-width: 300px; }
+.cart-summary {
+    flex: 1;
+    background-color: var(--background-color);
+    border: 1px solid var(--border-color);
+    border-radius: 20px;
+    padding: 30px;
+    min-width: 280px;
+    height: fit-content;
+    position: sticky;
+    top: 120px;
+}
+.cart-item { display: flex; gap: 20px; padding: 20px 0; border-bottom: 1px solid var(--border-color); align-items: center; }
+.cart-item img { width: 100px; height: 100px; object-fit: contain; border-radius: 10px; background-color: var(--background-color); }
+.cart-item-info { flex: 1; }
+.summary-line { display: flex; justify-content: space-between; margin-bottom: 15px; }
+.summary-line.total { font-weight: bold; font-size: 1.3rem; margin-top: 20px; padding-top: 20px; border-top: 1px solid var(--border-color); }
+.btn-checkout { width: 100%; margin-top: 20px; }
+
+/* Abas de Pagamento */
+.payment-method-tabs { display: flex; border: 1px solid var(--heading-color); border-radius: 8px; overflow: hidden; margin-bottom: 20px; }
+.payment-tab { flex: 1; padding: 15px; text-align: center; cursor: pointer; background: var(--white); border-left: 1px solid var(--border-color); transition: all 0.3s; }
+.payment-tab:first-child { border-left: none; }
+.payment-tab.active { background: var(--heading-color); color: var(--white); }
+.payment-content { background: var(--background-color); border: 1px dashed var(--border-color); border-radius: 8px; padding: 20px; }
+
+/* Forms */
+.form-group { margin-bottom: 20px; }
+.form-group label { display: block; margin-bottom: 8px; }
+.form-group input { width: 100%; padding: 12px; border: 1px solid var(--primary-pink); border-radius: 8px; box-sizing: border-box; }
+.form-group.split { display: flex; gap: 20px; }
+.form-group.split .form-group { flex: 1; }
+
+/* Rodapé */
+footer {
+    background-color: var(--primary-pink);
+    color: var(--text-color);
+    padding: 40px 20px 20px 20px;
+    margin-top: auto;
+}
+.footer-content {
+    display: flex;
+    justify-content: space-around;
+    flex-wrap: wrap;
+    max-width: 1100px;
+    margin: 0 auto 30px auto;
+    text-align: left;
+}
+.footer-links ul { list-style: none; padding: 0; }
+.footer-links a { text-decoration: none; color: var(--text-color); }
+.social-icons { display: flex; flex-direction: column; gap: 10px; }
+.footer-bottom { border-top: 1px solid #eebbbb; padding-top: 20px; text-align: center; }
+
+/* Responsividade */
+@media (max-width: 768px) {
+    nav ul { display: none; }
+    .hero-content h1 { font-size: 2.5rem; }
+    .about-section, .benefits-section { flex-direction: column; text-align: center; }
+    .about-text h2, .benefits-content h2 { text-align: center; }
+    .cart-container, .checkout-layout { flex-direction: column; }
+    .cart-summary { position: static; }
+    .footer-content { flex-direction: column; text-align: center; }
+    .social-icons { flex-direction: row; justify-content: center; }
+}
+/* --- CORREÇÃO FORÇADA DA SEÇÃO DE BENEFÍCIOS --- */
+
+.benefits-section {
+    display: flex !important;
+    align-items: center !important;
+    gap: 50px !important;
+    max-width: 1100px !important;
+    margin: 60px auto !important;
+    
+    /* O FUNDO ROSA OBRIGATÓRIO */
+    background: linear-gradient(to left, #fdeeee, #fce2e2) !important;
+    
+    border-radius: 20px !important;
+    padding: 60px !important;
+    box-shadow: 0 10px 30px rgba(88, 62, 62, 0.1) !important;
+}
+
+.benefits-content {
+    flex: 1 !important;
+}
+
+.benefits-image {
+    flex: 1 !important;
+    text-align: center !important;
+}
+
+.benefits-image img {
+    max-width: 100% !important;
+    border-radius: 20px !important;
+    transform: rotate(2deg); /* Um leve giro para estilo */
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+}
+
+/* Estilo da lista com check */
+.benefits-content ul {
+    list-style: none !important;
+    padding: 0 !important;
+}
+
+.benefits-content li {
+    margin-bottom: 15px !important;
+    position: relative !important;
+    padding-left: 30px !important;
+    font-size: 1.1rem !important;
+    color: #583e3e !important;
+}
+
+.benefits-content li::before {
+    content: '✓';
+    position: absolute;
+    left: 0;
+    color: #583e3e;
+    font-weight: bold;
+    font-size: 1.2rem;
+}
+/* Estilos das Abas de Pagamento */
+.payment-method-tabs {
+    display: flex;
+    border: 1px solid var(--heading-color); /* Borda escura */
+    border-radius: 8px;
+    overflow: hidden;
+    margin-bottom: 20px;
+}
+.payment-tab {
+    flex: 1;
+    padding: 15px;
+    text-align: center;
+    cursor: pointer;
+    background: var(--white);
+    border-left: 1px solid var(--border-color);
+    color: var(--heading-color);
+    font-weight: 500;
+}
+.payment-tab:first-child { border-left: none; }
+.payment-tab.active {
+    background: var(--heading-color); /* Fundo Escuro */
+    color: var(--white); /* Texto Branco */
+}
+.payment-content {
+    background: var(--background-color);
+    border: 1px dashed var(--border-color);
+    border-radius: 8px;
+    padding: 20px;
+}
+.payment-content.hidden { display: none; }
+/* Estilos para o controle de quantidade (Input Number com botões) */
+.quantity-control {
+    display: flex;
+    align-items: center;
+    width: 120px; /* Largura total do componente */
+    border: 1px solid var(--border-color); /* Borda suave */
+    border-radius: 25px; /* Bordas arredondadas para o conjunto */
+    overflow: hidden; /* Garante que as bordas arredondadas sejam aplicadas */
+}
+
+.quantity-control button {
+    background-color: var(--primary-pink); /* Fundo rosa claro */
+    color: var(--heading-color); /* Cor do texto/sinal */
+    border: none;
+    padding: 8px 12px;
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    flex-shrink: 0; /* Não deixa o botão encolher */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.quantity-control button:hover {
+    background-color: #f1c9ce; /* Um rosa um pouco mais escuro ao passar o mouse */
+}
+
+.quantity-control input[type="number"] {
+    flex-grow: 1; /* Faz o input preencher o espaço restante */
+    border: none;
+    text-align: center;
+    padding: 8px 0;
+    font-size: 1rem;
+    color: var(--heading-color);
+    background-color: var(--white); /* Fundo branco para o input */
+    -moz-appearance: textfield; /* Remove setas padrão do Firefox */
+    appearance: textfield; /* Remove setas padrão de outros navegadores */
+}
+
+/* Remove as setas de incremento/decremento de navegadores baseados em Webkit (Chrome, Safari) */
+.quantity-control input[type="number"]::-webkit-outer-spin-button,
+.quantity-control input[type="number"]::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+/* ================================================= */
+/* ESTILO NOVO DOS BOTÕES DE QUANTIDADE (Arredondado) */
+/* ================================================= */
+
+.quantity-stepper {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border: 1px solid var(--primary-pink); /* Borda rosa */
+    border-radius: 50px; /* Deixa em formato de pílula */
+    overflow: hidden; /* Garante que os botões respeitem o arredondamento */
+    width: 110px; /* Largura fixa */
+    height: 35px;
+    background-color: var(--white);
+}
+
+.quantity-stepper .btn-quantity {
+    background-color: var(--primary-pink); /* Fundo rosa nos botões */
+    color: var(--heading-color); /* Cor do texto (+/-) */
+    border: none;
+    width: 35px;
+    height: 100%;
+    font-size: 1.2rem;
+    font-weight: bold;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.3s ease;
+    padding: 0; /* Remove espaçamento interno padrão */
+}
+
+.quantity-stepper .btn-quantity:hover {
+    background-color: #eebbbb; /* Escurece um pouco ao passar o mouse */
+}
+
+.quantity-stepper .btn-quantity:disabled {
+    background-color: #fce2e2;
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+.quantity-stepper .quantity-input {
+    border: none;
+    text-align: center;
+    width: 40px;
+    height: 100%;
+    font-size: 1rem;
+    font-family: var(--font-body);
+    color: var(--heading-color);
+    font-weight: 600;
+    background-color: transparent;
+    outline: none;
+}
+
+/* Remove as setinhas padrão do input number */
+.quantity-stepper .quantity-input::-webkit-outer-spin-button,
+.quantity-stepper .quantity-input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+.quantity-stepper .quantity-input[type=number] {
+    -moz-appearance: textfield;
+}
+/* ================================================= */
+/* ESTILO NOVO DO BOTÃO REMOVER NO CARRINHO         */
+/* ================================================= */
+
+.btn-remove {
+    background-color: transparent; /* Fundo transparente */
+    color: var(--text-color); /* Cor do texto rosa suave */
+    border: 1px solid var(--text-color); /* Borda fina da mesma cor */
+    padding: 6px 15px; /* Espaçamento interno */
+    border-radius: 20px; /* Bordas arredondadas */
+    font-size: 0.9rem; /* Tamanho da fonte */
+    cursor: pointer;
+    transition: all 0.3s ease; /* Transição suave para hover */
+    margin-top: 10px; /* Margem para separar do preço */
+    display: inline-block; /* Para o padding funcionar melhor */
+}
+
+.btn-remove:hover {
+    background-color: var(--primary-pink); /* Fundo rosa claro no hover */
+    color: var(--heading-color); /* Texto marrom escuro no hover */
+    border-color: var(--heading-color); /* Borda marrom escuro no hover */
+}
+/* ================================================= */
+/* ESTILO NOVO DO BOTÃO FINALIZAR PEDIDO            */
+/* ================================================= */
+
+.cart-summary .btn-checkout {
+    background-color: var(--heading-color); /* Cor de fundo marrom escuro */
+    color: var(--white); /* Texto branco */
+    border: none;
+    padding: 15px 30px; /* Mais espaçamento interno para ficar robusto */
+    border-radius: 50px; /* Bordas bem arredondadas (pílula) */
+    font-family: var(--font-body);
+    font-size: 1.1rem; /* Texto um pouco maior */
+    font-weight: 600; /* Texto em negrito */
+    text-transform: uppercase; /* Letras maiúsculas para destaque */
+    letter-spacing: 1px; /* Espaçamento entre letras */
+    cursor: pointer;
+    width: 100%; /* Ocupa toda a largura do container */
+    transition: all 0.3s ease; /* Suavidade na mudança de cor */
+    box-shadow: 0 4px 15px rgba(88, 62, 62, 0.2); /* Sombra suave abaixo */
+    margin-top: 25px; /* Espaço acima do botão */
+}
+
+.cart-summary .btn-checkout:hover {
+    background-color: #6B4F4F; /* Cor um pouco mais clara no hover */
+    transform: translateY(-3px); /* O botão sobe levemente */
+    box-shadow: 0 6px 20px rgba(88, 62, 62, 0.3); /* Sombra aumenta no hover */
+}
+
+.cart-summary .btn-checkout:active {
+    transform: translateY(-1px); /* Efeito de clique (desce um pouco) */
+    box-shadow: 0 3px 10px rgba(88, 62, 62, 0.2);
+}
